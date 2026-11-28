@@ -1,0 +1,25 @@
+# Private runtime files: never publish calendars, reminders or notification history.
+user-data/
+data/
+.private/
+test-results/
+build/
+dist/
+*.log
+*.backup
+*.tmp
+*.pdb
+*.exe
+*.zip
+.env
+.env.*
+secrets/
+credentials/
+*.key
+*.pem
+*.pfx
+.vs/
+bin/
+obj/
+Thumbs.db
+Desktop.ini
