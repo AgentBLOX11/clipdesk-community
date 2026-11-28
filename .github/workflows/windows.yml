@@ -1,0 +1,36 @@
+name: Build and test Windows app
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Compile
+        shell: pwsh
+        run: ./scripts/build.ps1
+      - name: Run behavior checks
+        shell: pwsh
+        run: ./scripts/test.ps1
+      - name: Check public files
+        shell: pwsh
+        run: ./scripts/check-public.ps1
+      - name: Create source and Windows packages
+        shell: pwsh
+        run: ./scripts/package.ps1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: clipdesk-community-packages
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
