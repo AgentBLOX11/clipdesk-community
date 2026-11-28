@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "channels": [
+    {
+      "id": "demo-channel",
+      "name": "Demo Creator",
+      "platform": "YouTube",
+      "campaign": "Example campaign",
+      "campaignUrl": "https://example.com/campaign",
+      "submissionWindowMinutes": 30,
+      "notifications": true
+    }
+  ],
+  "clips": [
+    {
+      "id": "demo-clip-001",
+      "channelId": "demo-channel",
+      "title": "An example short video",
+      "publishAt": "2030-07-10T21:00:00+03:00",
+      "videoUrl": "",
+      "studioUrl": "",
+      "status": "planned",
+      "notifications": true
+    }
+  ],
+  "reminders": [
+    {
+      "id": "demo-reminder-001",
+      "title": "Review the video captions",
+      "channelId": "demo-channel",
+      "due": "2030-07-10T20:30:00+03:00",
+      "url": "",
+      "completed": false
+    }
+  ],
+  "preferences": {
+    "enabled": true,
+    "extraSound": false,
+    "startMinimized": true,
+    "atPublication": true,
+    "after10": true,
+    "after25": true,
+    "expired": true,
+    "beforeMinutes": 5,
+    "timeZoneId": "GTB Standard Time"
+  }
+}
